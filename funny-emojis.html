@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emoji Chaos</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #222, #000);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-top: 20px;
+    animation: shake 0.3s infinite;
+  }
+
+  @keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(1deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-1deg); }
+  }
+
+  .emoji {
+    position: absolute;
+    font-size: 40px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .emoji:hover {
+    transform: scale(1.5) rotate(20deg);
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: yellow;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>😂 Emoji Control Center 😂</h1>
+<button onclick="spawnEmoji()">Spawn Emoji</button>
+
+<script>
+  const emojis = ["😂","😎","🤡","😱","🔥","👀","🐸","💀","🤯"];
+
+  function spawnEmoji() {
+    const e = document.createElement("div");
+    e.className = "emoji";
+    e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * window.innerWidth + "px";
+    e.style.top = Math.random() * window.innerHeight + "px";
+
+    // Make emoji run away when clicked
+    e.onclick = () => {
+      e.textContent = "💨";
+      e.style.left = Math.random() * window.innerWidth + "px";
+      e.style.top = Math.random() * window.innerHeight + "px";
+    };
+
+    document.body.appendChild(e);
+
+    // Remove after some time
+    setTimeout(() => e.remove(), 6000);
+  }
+
+  // Emoji rain
+  setInterval(() => {
+    const rain = document.createElement("div");
+    rain.className = "emoji";
+    rain.textContent = "😂";
+    rain.style.left = Math.random() * window.innerWidth + "px";
+    rain.style.top = "-50px";
+    document.body.appendChild(rain);
+
+    let y = -50;
+    const fall = setInterval(() => {
+      y += 5;
+      rain.style.top = y + "px";
+      if (y > window.innerHeight) {
+        rain.remove();
+        clearInterval(fall);
+      }
+    }, 30);
+  }, 700);
+</script>
+
+</body>
+</html>
